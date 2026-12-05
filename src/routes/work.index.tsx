@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { ContactSection, Eyebrow, PageIntro, pageMeta, ProjectGrid } from "@/components/marketing";
 import { projects } from "@/lib/noveltiq";
 
-export const Route = createFileRoute("/work/")({ head: () => pageMeta("Selected work", "Live client websites by Noveltiq — WILLNET, BMC 2026 and Sea-Blue Hills — alongside studio concepts for software and digital products."), component: WorkPage });
+export const Route = createFileRoute("/work/")({ head: () => pageMeta("Selected work", "Live client websites by Noveltiq across clean energy, international cooperation, leadership communities, events and engineering, alongside studio concepts."), component: WorkPage });
 
 const filters = [["All work", () => true], ["Live projects", (p: (typeof projects)[number]) => Boolean(p.live)], ["Concepts", (p: (typeof projects)[number]) => !p.live]] as const;
 

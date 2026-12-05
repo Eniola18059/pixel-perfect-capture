@@ -17,6 +17,12 @@ import eventbmcMobile from "@/assets/live/eventbmc-mobile.jpg";
 import seabluehillsCover from "@/assets/live/seabluehills-cover.jpg";
 import seabluehillsDesktop from "@/assets/live/seabluehills-desktop.jpg";
 import seabluehillsMobile from "@/assets/live/seabluehills-mobile.jpg";
+import biogreenCoverAsset from "@/assets/live/biogreen-cover.jpg.asset.json";
+import biogreenDesktopAsset from "@/assets/live/biogreen-desktop.jpg.asset.json";
+import biogreenMobileAsset from "@/assets/live/biogreen-mobile.jpg.asset.json";
+import sovpolCoverAsset from "@/assets/live/sovpol-cover.jpg.asset.json";
+import sovpolDesktopAsset from "@/assets/live/sovpol-desktop.jpg.asset.json";
+import sovpolMobileAsset from "@/assets/live/sovpol-mobile.jpg.asset.json";
 
 export const trainingImage = trainingDeskImage;
 
@@ -187,6 +193,28 @@ export type Project = {
 };
 
 export const projects: readonly Project[] = [
+  {
+    slug: "biogreen-energy", name: "BioGreen Energy", type: "Renewable energy website", client: "Biogreen Energy & Environmental Consultancy Ltd", location: "Nigeria",
+    text: "A clear digital home for a Nigerian biogas and environmental consultancy, bringing clean-energy services, training and project information together.",
+    tags: ["Website", "Renewable energy"], image: biogreenCoverAsset.url,
+    live: { domain: "biogreenenergy.com.ng", desktop: biogreenDesktopAsset.url, mobile: biogreenMobileAsset.url },
+    notes: [
+      ["01 / The brief", "Give a Nigerian biogas and environmental consultancy one clear place to explain its services to households, farms and businesses."],
+      ["02 / What we built", "A service-led website introducing biogas systems, environmental consulting, renewable-energy products and training."],
+      ["03 / Experience", "Consultation and training paths sit alongside project and impact information, helping visitors understand practical next steps."],
+    ],
+  },
+  {
+    slug: "sovpol", name: "SOVPOL", type: "Institutional website", client: "SOVPOL — Sovereign Police", location: "Nigeria · International initiative",
+    text: "An institutional website presenting SOVPOL’s proposed voluntary framework for international police cooperation and sovereign security collaboration.",
+    tags: ["Website", "International cooperation"], image: sovpolCoverAsset.url,
+    live: { domain: "sovpol.com", desktop: sovpolDesktopAsset.url, mobile: sovpolMobileAsset.url },
+    notes: [
+      ["01 / The brief", "Present a proposed intergovernmental cooperation initiative carefully, with its principles and current status clearly distinguished."],
+      ["02 / What we built", "An institutional website organizing the initiative’s vision, proposed charter, foundational principles, areas of cooperation and status."],
+      ["03 / Experience", "Structured sections make the proposal’s sovereignty, consent, interoperability and rule-of-law principles easier to explore."],
+    ],
+  },
   {
     slug: "willnet", name: "WILLNET", type: "Community website", client: "Women in Learning and Leadership Network", location: "Canada · Global",
     text: "A warm, editorial home for a global community helping women grow in leadership, careers and business.",

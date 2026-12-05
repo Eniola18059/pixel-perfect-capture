@@ -17,4 +17,4 @@
 - [ ] Add dedicated industry pages for events, engineering and leadership communities.
 - [ ] Replace placeholder build-log entries with useful editorial articles and individual reading pages.
 - [ ] Replace the small launch-count statistic with verified credibility signals rather than invented totals.
-- [ ] Add BioGreen Energy and SOVPOL live project previews (current request).
+- [x] Add BioGreen Energy and SOVPOL live project previews with on-site desktop and mobile snapshots.
