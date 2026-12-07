@@ -16,16 +16,16 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="site-header sticky top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
-      <div className="nav-surface mx-auto flex h-[72px] max-w-[1280px] items-center justify-between gap-5 rounded-lg border border-border/70 bg-background/90 px-4 backdrop-blur-2xl sm:px-5">
+    <header className="site-header fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5">
+      <div className="nav-surface mx-auto flex h-[68px] max-w-[1200px] items-center justify-between gap-5 rounded-lg px-4 sm:px-5">
         <Link to="/" className="group flex shrink-0 items-center gap-3 text-foreground" aria-label="Noveltiq home">
-          <span className="nav-brand flex size-10 items-center justify-center rounded-md border border-primary/30 bg-accent font-mono text-xl font-medium text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">n.</span>
+          <span className="nav-brand flex size-9 items-center justify-center rounded-md border border-primary/30 bg-primary/10 font-mono text-xl font-medium text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">n.</span>
           <span className="text-xl font-semibold">noveltiq<span className="text-primary">.</span></span>
         </Link>
 
-        <nav className="hidden h-11 items-center gap-1 rounded-md border border-border/50 bg-secondary/40 p-1 lg:flex" aria-label="Main navigation">
+        <nav className="hidden h-11 items-center gap-1 lg:flex" aria-label="Main navigation">
           {navLinks.map(([label, href]) => (
-            <Button key={href} variant="ghost" asChild className="nav-link h-9 gap-2 rounded-sm px-4 text-[13px] text-muted-foreground hover:bg-secondary hover:text-foreground">
+            <Button key={href} variant="ghost" asChild className="nav-link relative h-10 gap-2 rounded-md px-4 text-[13px] text-foreground/75 hover:bg-foreground/5 hover:text-foreground">
               <Link to={href} activeProps={{ className: "nav-link-active" }}>
                 <span className="nav-dot size-1 rounded-full bg-primary" aria-hidden="true" />{label}
               </Link>
@@ -34,14 +34,14 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button asChild className="group hidden h-11 rounded-md pl-4 pr-1.5 sm:inline-flex">
-            <a href="/#contact">Start a project<span className="ml-2 flex size-8 items-center justify-center rounded-sm border border-primary-foreground/20 transition-transform group-hover:translate-x-0.5"><ArrowUpRight /></span></a>
+          <Button asChild className="nav-cta group hidden h-10 rounded-md px-4 sm:inline-flex">
+            <a href="/#contact">Let’s talk<ArrowUpRight className="ml-2 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></a>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon" className="size-11 rounded-md border-border bg-secondary/50 lg:hidden" aria-label="Open navigation"><Menu /></Button>
+              <Button variant="outline" size="icon" className="size-10 rounded-md border-foreground/15 bg-foreground/5 lg:hidden" aria-label="Open navigation"><Menu /></Button>
             </SheetTrigger>
-            <SheetContent className="nav-drawer flex h-[100dvh] w-full max-w-[420px] flex-col overflow-y-auto border-border bg-background px-6 pb-8 pt-8 sm:max-w-[420px] [&>button]:right-6 [&>button]:top-8 [&>button]:p-2">
+            <SheetContent className="nav-drawer flex h-[100dvh] w-full max-w-[420px] flex-col overflow-y-auto border-border px-6 pb-8 pt-8 sm:max-w-[420px] [&>button]:right-6 [&>button]:top-8 [&>button]:p-2">
               <SheetTitle className="flex items-center gap-3 text-xl"><span className="flex size-9 items-center justify-center rounded-md border border-primary/30 bg-accent font-mono text-primary">n.</span>noveltiq<span className="-ml-3 text-primary">.</span></SheetTitle>
               <SheetDescription className="sr-only">Noveltiq site navigation</SheetDescription>
               <p className="mt-9 border-b border-border pb-4 font-mono text-[10px] uppercase text-muted-foreground">Explore Noveltiq</p>

@@ -15,7 +15,26 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   return <main>
     <CinematicMotion />
-    <section className="hero-film relative min-h-[calc(100svh-68px)] overflow-hidden border-b border-border"><CinematicBackdrop /><HeroPointer /><div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/20"/><div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/25"/><div className="line-grid absolute inset-0 opacity-20 [mask-image:linear-gradient(to_bottom,black,transparent_88%)]"/><div className="shell relative flex min-h-[calc(100svh-68px)] flex-col justify-between pb-9 pt-20 md:pt-28"><div className="fade-up max-w-4xl"><p className="eyebrow mb-6"><span className="signal-pulse mr-2 inline-block size-1.5 rounded-full bg-primary align-middle"/>Independent software studio · Remote-first since 2023</p><h1 className="text-5xl font-semibold leading-[1.05] text-foreground sm:text-6xl md:text-7xl">Software, built<br className="hidden sm:block"/> with <span className="text-primary">intention.</span></h1><p className="mt-7 max-w-xl text-base leading-7 text-muted-foreground md:text-lg">We build websites, tools and systems for businesses — from a first landing page to the backend that scales it.</p><div className="mt-9 flex flex-wrap gap-3"><Button asChild className="magnetic h-12 rounded-sm px-5"><a href="/#contact">Start a project <ArrowUpRight /></a></Button><Button asChild variant="outline" className="magnetic h-12 rounded-sm px-5"><Link to="/services">See what we build <ArrowRight /></Link></Button></div></div><div className="grid gap-4 border-t border-border/70 pt-5 md:grid-cols-[1fr_auto]"><p className="font-mono text-[10px] uppercase text-muted-foreground">Independent by design / focused on outcomes</p><p className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-muted-foreground"><span>01 / Web</span><span>02 / Software</span><span>03 / Cloud</span></p></div></div></section>
+    <section className="hero-film relative overflow-hidden border-b border-border">
+      <CinematicBackdrop /><HeroPointer />
+      <div className="hero-overlay absolute inset-0" />
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/15" />
+      <div className="shell relative flex flex-col justify-between gap-16 pb-8">
+        <div className="fade-up max-w-4xl">
+          <p className="eyebrow mb-7 flex items-center gap-3"><span className="signal-pulse size-1.5 shrink-0 rounded-full bg-primary" />Independent software engineering studio</p>
+          <h1 className="text-foreground">Software, built<br />with <span className="text-primary">intention.</span></h1>
+          <p className="mt-7 max-w-lg text-base leading-7 text-foreground/70 md:text-lg">Thoughtful design. Serious engineering.<br />Websites, software and cloud systems built for your next chapter.</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Button asChild className="magnetic h-12 rounded-md px-6"><a href="/#contact">Start a project <ArrowUpRight /></a></Button>
+            <Button asChild variant="outline" className="magnetic h-12 rounded-md border-foreground/20 bg-background/20 px-6 backdrop-blur-md"><Link to="/work">Explore our work <ArrowRight /></Link></Button>
+          </div>
+        </div>
+        <div className="grid gap-6 border-t border-foreground/15 pt-6 md:grid-cols-[1fr_auto] md:items-center">
+          <div><p className="hero-selected-label">Selected client work</p><div className="mt-4 flex flex-wrap gap-x-7 gap-y-4">{liveProjects.slice(0, 3).map((project) => <Link key={project.slug} to="/work/$slug" params={{ slug: project.slug }} className="hero-selected group"><img src={project.image} alt={`${project.name} website preview`} width={76} height={50} /><span className="hero-selected-title">{project.name}<ArrowUpRight className="ml-1 inline size-3 text-primary" /></span></Link>)}</div></div>
+          <p className="font-mono text-[10px] leading-6 text-muted-foreground">REMOTE-FIRST · WORLDWIDE<br /><span className="text-foreground/80">Web / Software / Cloud</span></p>
+        </div>
+      </div>
+    </section>
     <StudioStats />
     <section className="py-20 md:py-28"><div className="shell"><SectionTitle label="01 / What we build" title="The right work, done well." action={<Link to="/services" className="text-sm text-primary hover:text-foreground">Explore all services <MoveUpRight className="ml-1 inline size-4"/></Link>}/><ServiceSummary /></div></section>
     <section className="border-y border-border bg-card/30 py-20 md:py-28"><div className="shell"><SectionTitle label="02 / How we work" title="Good work has a process."/><Steps /></div></section>

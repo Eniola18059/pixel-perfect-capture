@@ -20,3 +20,5 @@
 - The site-wide preloader in `src/components/preloader.tsx` is server-rendered with a CSS failsafe so it covers first paint yet never blocks the page if scripts fail.
 
 - Keep site navigation in `src/components/site-header.tsx`, using shared link data and the accessible Sheet for mobile so active states, focus handling and dismissal stay consistent.
+
+- Keep glass styling in global CSS using semantic translucent surfaces and standard backdrop-filter; the fixed header overlays the homepage film and other pages reserve its height so content stays readable.
