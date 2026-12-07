@@ -9,10 +9,9 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import { Button } from "@/components/ui/button";
-import { ArrowUpRight, Menu } from "lucide-react";
 import { contactEmail, mailto, navLinks } from "@/lib/noveltiq";
 import { Preloader } from "@/components/preloader";
+import { SiteHeader } from "@/components/site-header";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -133,30 +132,6 @@ function RootComponent() {
       <Outlet />
       <SiteFooter />
     </QueryClientProvider>
-  );
-}
-
-function SiteHeader() {
-  return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-xl">
-      <div className="shell flex h-[68px] items-center justify-between gap-8">
-        <Link to="/" className="flex shrink-0 items-center gap-2.5 text-foreground" aria-label="Noveltiq home">
-          <span className="flex size-7 items-center justify-center rounded-sm bg-primary font-mono text-sm font-bold text-primary-foreground">n.</span>
-          <span className="text-[17px] font-semibold tracking-normal">noveltiq</span>
-        </Link>
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
-          {navLinks.map(([label, href]) => <Link key={href} to={href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{label}</Link>)}
-        </nav>
-        <Button asChild size="sm" className="hidden h-9 rounded-sm px-4 md:inline-flex"><a href="/#contact">Start a project <ArrowUpRight /></a></Button>
-        <details className="group relative md:hidden">
-          <summary className="flex size-10 cursor-pointer list-none items-center justify-center text-foreground" aria-label="Open navigation"><Menu size={21} /></summary>
-          <nav className="absolute right-0 top-12 flex w-56 flex-col border border-border bg-card p-3 shadow-xl" aria-label="Mobile navigation">
-            {navLinks.map(([label, href]) => <Link key={href} to={href} className="px-3 py-2.5 text-sm text-muted-foreground hover:text-foreground">{label}</Link>)}
-            <a href="/#contact" className="mt-2 border-t border-border px-3 py-3 text-sm text-primary">Start a project <ArrowUpRight className="ml-1 inline size-4" /></a>
-          </nav>
-        </details>
-      </div>
-    </header>
   );
 }
 

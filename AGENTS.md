@@ -18,3 +18,5 @@
 - The work list lives in `src/routes/work.index.tsx` (not `work.tsx`) so `/work/$slug` case studies render as their own pages instead of being swallowed by a layout without an Outlet.
 
 - The site-wide preloader in `src/components/preloader.tsx` is server-rendered with a CSS failsafe so it covers first paint yet never blocks the page if scripts fail.
+
+- Keep site navigation in `src/components/site-header.tsx`, using shared link data and the accessible Sheet for mobile so active states, focus handling and dismissal stay consistent.

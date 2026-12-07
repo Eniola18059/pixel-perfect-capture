@@ -65,6 +65,7 @@
 
 :root {
   --radius: 0.4rem;
+  --shadow-navigation: 0 8px 32px color-mix(in oklab, var(--background) 70%, transparent), inset 0 1px 0 color-mix(in oklab, var(--foreground) 5%, transparent);
   --background: oklch(0.12 0.012 255);
   --foreground: oklch(0.94 0.012 95);
   --card: oklch(0.16 0.014 255);
@@ -167,6 +168,15 @@
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
 /* Cinematic presentation */
+.site-header { margin-bottom: 12px; }
+.nav-surface { box-shadow: var(--shadow-navigation); }
+.nav-dot { display: none; }
+.nav-link-active { background: var(--secondary); color: var(--foreground); }
+.nav-link-active .nav-dot { display: block; }
+.nav-mobile-active { color: var(--foreground); }
+.nav-mobile-active svg { opacity: 1; }
+.nav-drawer { box-shadow: var(--shadow-navigation); }
+
 .hero-film, .hero-film > .shell { min-height: min(850px, calc(100svh - 110px)); }
 .cinema-drift { animation: cinema-drift 22s ease-in-out infinite alternate; }
 .cinema-shutter { z-index: 1; background: var(--background); animation: cinema-shutter 1.25s cubic-bezier(.77,0,.18,1) both; transform-origin: bottom; }
