@@ -18,4 +18,4 @@
 - [ ] Replace placeholder build-log entries with useful editorial articles and individual reading pages.
 - [ ] Replace the small launch-count statistic with verified credibility signals rather than invented totals.
 - [x] Add BioGreen Energy and SOVPOL live project previews with on-site desktop and mobile snapshots.
-- [ ] Refine the glass navigation and homepage presentation; verify desktop, mobile, and reduced motion.
+- [x] Refine the glass navigation and homepage presentation; verify desktop, mobile, and reduced motion.
